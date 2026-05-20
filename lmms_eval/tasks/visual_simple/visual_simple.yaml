@@ -1,0 +1,26 @@
+dataset_path: /mnt/shared-storage-user/chenliang1/huggingface/hub/PhysCoT
+dataset_kwargs:
+  token: true
+  load_from_disk: true
+task: "visual_simple"
+test_split: test
+output_type: generate_until
+doc_to_visual: !function util.visual_cot_doc_to_visual
+doc_to_text: !function util.visual_cot_doc_to_text
+doc_to_target: "correct_answer"
+generation_kwargs:
+  max_new_tokens: 8192
+  temperature: 0
+  top_p: 0.95
+  num_beams: 1
+  do_sample: false
+
+process_results: !function util.visual_cot_process_results
+
+metric_list:
+  - metric: visual_cot_accuracy
+    aggregation: !function util.visual_cot_aggregate_results
+    higher_is_better: true
+
+metadata:
+  - version: 0.0
